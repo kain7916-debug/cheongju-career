@@ -53,8 +53,8 @@ export function LocationSection() {
 
     const initMap = () => {
       if (!window.naver?.maps || !mapRef.current) return;
-      // 충청북도 청주시 상당구 상당로 58 (문화동 경산타워) 인근 좌표
-      const center = new window.naver.maps.LatLng(36.6345, 127.4895);
+      // 충청북도 청주시 상당구 상당로 58 (문화동 경산타워) 정확한 좌표
+      const center = new window.naver.maps.LatLng(36.633493, 127.490958);
       const map = new window.naver.maps.Map(mapRef.current, {
         center,
         zoom: 17,
