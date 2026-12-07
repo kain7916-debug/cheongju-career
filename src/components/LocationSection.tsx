@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const NAVER_MAP_CLIENT_ID = process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID || "";
+const NAVER_MAP_CLIENT_ID = process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID || "ok0ecz6e6i";
 const NAVER_MAP_SEARCH_URL =
   "https://map.naver.com/p/search/" + encodeURIComponent("충청북도 청주시 상당구 상당로 58");
 const KAKAO_MAP_SEARCH_URL =
