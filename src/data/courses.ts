@@ -1311,7 +1311,9 @@ export const COURSES: CourseItem[] = SEEDS.map((seed) => {
 
   return {
     ...seed,
-    duration: hasFull ? `총 ${totalHours}시간 (${syllabus.length}차시)` : seed.duration,
+    duration: hasFull
+      ? `총 ${syllabus.length}단계 (STEP 01~${String(syllabus.length).padStart(2, "0")})`
+      : seed.duration,
     totalHours,
     syllabus,
     trackLabel: TRACK_LABELS[seed.trackId],

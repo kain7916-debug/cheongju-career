@@ -113,9 +113,38 @@ export default async function GuideDetailPage({
               <a href="#consult" className="btn btn-amber">
                 {guide.relatedTrackLabel} 수강료·시간표 조회 →
               </a>
-              <Link href="/#guides" className="btn btn-cyan-outline">
-                다른 툴 가이드 더 보기
+              <Link href="/#curriculum" className="btn btn-cyan-outline">
+                관련 커리큘럼 전체 보기
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 다른 툴 가이드 바로 이동 */}
+        <section className="section-white switcher-section" aria-label="다른 툴 가이드">
+          <div className="container">
+            <div className="switcher-head">
+              <div>
+                <span className="eyebrow">OTHER TOOL GUIDES</span>
+                <h2 style={{ fontSize: "clamp(22px, 2.5vw, 28px)", marginBottom: 4 }}>
+                  다른 툴 단축키·설치 가이드도 바로 확인하세요
+                </h2>
+              </div>
+            </div>
+            <div className="switcher-pills">
+              {TOOL_GUIDES.map((item) => {
+                const isCurrent = item.slug === guide.slug;
+                return (
+                  <Link
+                    key={item.slug}
+                    href={`/guides/${item.slug}`}
+                    className={`switcher-pill ${isCurrent ? "is-current" : ""}`}
+                  >
+                    {item.toolName}
+                    {isCurrent ? " (현재)" : " →"}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>

@@ -17,15 +17,15 @@ export function SyllabusSection({ syllabus, totalHours }: SyllabusSectionProps) 
       <div className="container">
         <div className="section-head">
           <span className="eyebrow">
-            HOUR-BY-HOUR SYLLABUS · 총 {totalHours}시간 ({syllabus.length}개 차시)
+            CURRICULUM STEP · 총 {syllabus.length}개 STEP
           </span>
           <h2>
             기초부터 결과물 완성까지,
             <br />
-            시수별 상세 커리큘럼
+            단계별(STEP) 상세 커리큘럼
           </h2>
           <p>
-            일자별이 아닌 실제 수업 시수(3시간 단위) 기준으로 구성되어 비전공자도 단계별로
+            입문부터 실무 결과물 완성까지 STEP별 핵심 학습 주제로 구성되어 비전공자도 순서대로
             따라올 수 있습니다.
           </p>
         </div>
@@ -57,7 +57,7 @@ export function SyllabusSection({ syllabus, totalHours }: SyllabusSectionProps) 
             >
               {expanded
                 ? "커리큘럼 간단히 접기 ↑"
-                : `전체 시수 커리큘럼 모두 보기 (${syllabus.length}개 차시 · 총 ${totalHours}시간) ↓`}
+                : `전체 STEP 커리큘럼 모두 보기 (총 ${syllabus.length}단계) ↓`}
             </button>
           </div>
         )}

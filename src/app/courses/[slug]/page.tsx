@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConsultSection } from "@/components/ConsultSection";
 import { SyllabusSection } from "@/components/SyllabusSection";
+import { CourseSwitcher } from "@/components/CourseSwitcher";
 
 export function generateStaticParams() {
   return COURSES.map((course) => ({ slug: course.slug }));
@@ -196,7 +197,10 @@ export default async function CourseDetailPage({
           </div>
         </section>
 
-        {/* Consult Form pre-filled */}
+        {/* 5. 다른 과정 바로 둘러보기 (이탈 없이 탐색) */}
+        <CourseSwitcher currentSlug={course.slug} currentTrackId={course.trackId} />
+
+        {/* 6. Consult Form pre-filled */}
         <ConsultSection
           defaultInterest={course.trackLabel}
           selectedCourse={course.title}
