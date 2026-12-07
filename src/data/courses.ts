@@ -1,3 +1,5 @@
+import fullSyllabiData from "./fullSyllabi.json";
+
 export type TrackId = "ai" | "video" | "design" | "arch" | "biz" | "cert";
 
 export interface TrackInfo {
@@ -26,6 +28,7 @@ export interface CourseItem {
   badge: string;
   summary: string;
   duration: string;
+  totalHours: number;
   tools: string[];
   image: string;
   targetAudience: string[];
@@ -1295,33 +1298,48 @@ const SEEDS: CourseSeed[] = [
   },
 ];
 
-export const COURSES: CourseItem[] = SEEDS.map((seed) => ({
-  ...seed,
-  trackLabel: TRACK_LABELS[seed.trackId],
-  image: TRACK_IMAGES[seed.trackId],
-  targetAudience: [
-    `${seed.title}을 기초부터 체계적으로 배우고 싶은 비전공자·입문자`,
-    "혼자 독학하다가 실무 적용이나 결과물 마감이 막힌 분",
-    "청주 지점에서 1:1 진로·시간표·국비지원 안내를 함께 받고 싶은 분",
-  ],
-  outcomes: [
-    {
-      title: "실무 중심 핵심 결과물",
-      desc: `${seed.tools.slice(0, 2).join(", ")} 기반의 완성도 높은 실습 포트폴리오를 직접 제작합니다.`,
-      image: TRACK_IMAGES[seed.trackId],
-    },
-    {
-      title: "1:1 멘토링 & 피드백",
-      desc: "진도만 나가는 수업이 아니라 목표(취업/자격증/실무)에 맞춰 방향을 함께 잡습니다.",
-      image: "/images/hero-studio.jpg",
-    },
-    {
-      title: "수료 후 바로 쓰는 역량",
-      desc: "현업에서 통하는 파일 정리, 단축키, 제작 노하우까지 함께 가져갑니다.",
-      image: "/images/result-ui-ai.jpg",
-    },
-  ],
-}));
+const fullSyllabi = fullSyllabiData as Record<
+  string,
+  { totalHours: number; modules: SyllabusModule[] }
+>;
+
+export const COURSES: CourseItem[] = SEEDS.map((seed) => {
+  const fetched = fullSyllabi[seed.slug];
+  const hasFull = fetched && fetched.modules && fetched.modules.length > 0;
+  const syllabus = hasFull ? fetched.modules : seed.syllabus;
+  const totalHours = hasFull ? fetched.totalHours : seed.syllabus.length * 3;
+
+  return {
+    ...seed,
+    duration: hasFull ? `총 ${totalHours}시간 (${syllabus.length}차시)` : seed.duration,
+    totalHours,
+    syllabus,
+    trackLabel: TRACK_LABELS[seed.trackId],
+    image: TRACK_IMAGES[seed.trackId],
+    targetAudience: [
+      `${seed.title}을 기초부터 체계적으로 배우고 싶은 비전공자·입문자`,
+      "혼자 독학하다가 실무 적용이나 결과물 마감이 막힌 분",
+      "청주 지점에서 1:1 진로·시간표·국비지원 안내를 함께 받고 싶은 분",
+    ],
+    outcomes: [
+      {
+        title: "실무 중심 핵심 결과물",
+        desc: `${seed.tools.slice(0, 2).join(", ")} 기반의 완성도 높은 실습 포트폴리오를 직접 제작합니다.`,
+        image: TRACK_IMAGES[seed.trackId],
+      },
+      {
+        title: "1:1 멘토링 & 피드백",
+        desc: "진도만 나가는 수업이 아니라 목표(취업/자격증/실무)에 맞춰 방향을 함께 잡습니다.",
+        image: "/images/hero-studio.jpg",
+      },
+      {
+        title: "수료 후 바로 쓰는 역량",
+        desc: "현업에서 통하는 파일 정리, 단축키, 제작 노하우까지 함께 가져갑니다.",
+        image: "/images/result-ui-ai.jpg",
+      },
+    ],
+  };
+});
 
 export function getCourseBySlug(slug: string): CourseItem | undefined {
   return COURSES.find((c) => c.slug === slug);

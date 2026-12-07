@@ -5,6 +5,7 @@ import { COURSES, getCourseBySlug } from "@/data/courses";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConsultSection } from "@/components/ConsultSection";
+import { SyllabusSection } from "@/components/SyllabusSection";
 
 export function generateStaticParams() {
   return COURSES.map((course) => ({ slug: course.slug }));
@@ -105,38 +106,8 @@ export default async function CourseDetailPage({
           </div>
         </section>
 
-        {/* Syllabus */}
-        <section className="section-paper" id="syllabus">
-          <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">CURRICULUM SYLLABUS</span>
-              <h2>
-                기초부터 결과물 완성까지,
-                <br />
-                단계별 커리큘럼 안내
-              </h2>
-              <p>비전공자도 막히지 않고 따라올 수 있도록 단계별로 설계되었습니다.</p>
-            </div>
-
-            <div className="syllabus-grid">
-              {course.syllabus.map((mod) => (
-                <article key={mod.step} className="week-card">
-                  <div className="week-head">
-                    <span className="week-badge">{mod.step}</span>
-                    <span className="tag-cyan">{mod.tag}</span>
-                  </div>
-                  <h3>{mod.title}</h3>
-                  <p className="week-goal">{mod.goal}</p>
-                  <ul className="week-topics">
-                    {mod.topics.map((topic) => (
-                      <li key={topic}>{topic}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Syllabus (시수별 상세 커리큘럼) */}
+        <SyllabusSection syllabus={course.syllabus} totalHours={course.totalHours} />
 
         {/* Outcomes */}
         <section className="section-white" id="outcomes">
