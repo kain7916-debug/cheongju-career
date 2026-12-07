@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!course) return { title: "과정을 찾을 수 없습니다" };
   return {
     title: course.title,
-    description: `${course.title} — ${course.summary} 청주 SBS아카데미 1-1팀 맞춤 수강료·국비 조회.`,
+    description: `청주 컴퓨터학원 커리어랩 ${course.title} 안내. ${course.summary} 맞춤 수강료·국비·시간표 1분 조회.`,
   };
 }
 
@@ -112,12 +112,12 @@ export default async function CourseDetailPage({
           <div className="container">
             <div className="section-head">
               <span className="eyebrow">WHO &amp; SUPPORT · CHEONGJU</span>
-              <h2>
-                이런 분들이 배우시면 딱 맞고,
-                <br />
-                청주 지점 4대 지원으로 끝까지 함께합니다.
-              </h2>
-              <p>수강 전 고민되는 시간표·난이도·사후관리까지 청주 1-1팀이 직접 챙겨드립니다.</p>
+                <h2>
+                  이런 분들이 배우시면 딱 맞고,
+                  <br />
+                  청주 컴퓨터학원 4대 지원으로 끝까지 함께합니다.
+                </h2>
+                <p>수강 전 고민되는 시간표·난이도·사후관리까지 전담 멘토팀이 직접 챙겨드립니다.</p>
             </div>
 
             <div className="support-layout">
@@ -148,7 +148,7 @@ export default async function CourseDetailPage({
                 <article className="support-item">
                   <span>SUPPORT 02</span>
                   <strong>최신 실습 환경 · 자습실 제공</strong>
-                  <p>수업 시간 외에도 청주 지점 자습실과 실습 장비를 자유롭게 이용할 수 있습니다.</p>
+                  <p>수업 시간 외에도 강의실과 실습 장비를 자유롭게 이용할 수 있습니다.</p>
                 </article>
                 <article className="support-item">
                   <span>SUPPORT 03</span>
@@ -205,8 +205,8 @@ export default async function CourseDetailPage({
           defaultInterest={course.trackLabel}
           selectedCourse={course.title}
           sourcePage={`과정 상세 (/courses/${course.slug})`}
-          headline={`${course.title},\n청주 지점 시간표·수강료를 확인하세요.`}
-          subcopy="현재 개강 일정, 국비지원·할인 적용 가능 여부, 비전공자 사전 준비 사항까지 청주 1-1 멘토팀이 1:1로 안내해 드립니다."
+          headline={`${course.title},\n청주 컴퓨터학원 시간표·수강료를 확인하세요.`}
+          subcopy="현재 개강 일정, 국비지원·할인 적용 가능 여부, 비전공자 사전 준비 사항까지 전담 멘토팀이 1:1로 안내해 드립니다."
         />
       </main>
 

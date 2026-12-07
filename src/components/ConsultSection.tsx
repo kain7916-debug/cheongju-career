@@ -30,7 +30,7 @@ export function ConsultSection({
   viewedTool = "",
   sourcePage = "메인 페이지",
   headline = "1분 만에 수강료·국비·시간표를\n정확하게 받아보세요.",
-  subcopy = "남겨주신 내용은 청주 1-1 전담 멘토팀에만 전달되며, 수강 안내 외 다른 용도로 절대 사용하지 않습니다.",
+  subcopy = "남겨주신 내용은 청주 컴퓨터학원 커리어랩 전담 멘토팀에만 전달되며, 수강 안내 외 다른 용도로 절대 사용하지 않습니다.",
 }: ConsultSectionProps) {
   const [mode, setMode] = useState<"fast" | "detail">("fast");
   const [interest, setInterest] = useState(defaultInterest);
@@ -119,7 +119,7 @@ export function ConsultSection({
           <p className="consult-sub">{subcopy}</p>
 
           <div className="campus-box">
-            <h3>SBS아카데미컴퓨터AIX학원 청주지점</h3>
+            <h3>청주 컴퓨터학원 커리어랩 (SBS아카데미컴퓨터AIX학원)</h3>
             <ul>
               <li>
                 <strong>위치</strong> 충청북도 청주시 상당구 상당로 58, 4층 (문화동)
@@ -263,11 +263,9 @@ export function ConsultSection({
             {errorMsg && <div className="form-error">{errorMsg}</div>}
 
             <button type="submit" className="btn btn-amber btn-full" disabled={submitting}>
-              {submitting
-                ? "접수 중..."
-                : mode === "detail"
-                  ? "1:1 맞춤 설계 및 수강료 받기"
-                  : "청주 지점 수강료·국비 조회하기"}
+              {mode === "detail"
+                ? "1:1 맞춤 설계 및 수강료 받기"
+                : "수강료·국비 조회하기"}
             </button>
             <p className="form-note">※ 영업시간 외 신청 시 다음 운영 시작 시간에 우선 연락드립니다.</p>
           </form>
@@ -295,7 +293,8 @@ export function ConsultSection({
             <span className="tag-green">접수 완료</span>
             <h3 style={{ marginTop: 10 }}>조회 신청이 완료되었습니다!</h3>
             <p className="modal-sub">
-              청주 지점 전담 멘토가 내용 확인 후 입력하신 연락처로 빠르게 안내해 드리겠습니다.
+              청주 컴퓨터학원 커리어랩 전담 멘토가 내용 확인 후 입력하신 연락처로 빠르게 안내해
+              드리겠습니다.
             </p>
             <div className="confirm-summary">
               <div>

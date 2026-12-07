@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             <span className="eyebrow">PRIVACY POLICY</span>
             <h1>개인정보 수집·이용 안내</h1>
             <p>
-              청주 커리어랩(SBS아카데미컴퓨터AIX학원 청주지점)은 수강료 조회 및 1:1 진로·국비지원
+              청주 컴퓨터학원 커리어랩(SBS아카데미컴퓨터AIX학원)은 수강료 조회 및 1:1 진로·국비지원
               상담 안내를 위해 아래와 같이 최소한의 개인정보를 수집·이용합니다.
             </p>
             <div>

@@ -6,7 +6,7 @@ export function Footer() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div>
-            <strong>청주 커리어랩 · SBS아카데미컴퓨터AIX학원 청주지점</strong>
+            <strong>청주 컴퓨터학원 커리어랩 · SBS아카데미컴퓨터AIX학원</strong>
             <p>
               충청북도 청주시 상당구 상당로 58, 4층(문화동) | 대표문의 043-900-8681 | 교육담당 1-1팀
             </p>

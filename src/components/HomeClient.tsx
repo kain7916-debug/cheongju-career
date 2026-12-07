@@ -110,7 +110,7 @@ export function HomeClient() {
           <div className="container hero-layout">
             <div className="hero-copy">
               <div className="pill-row">
-                <span className="pill pill-cyan">청주 지점 직영 · 1-1 멘토팀</span>
+                <span className="pill pill-cyan">청주 컴퓨터학원 커리어랩</span>
                 <span className="pill pill-outline">국비지원 · 취업 · 자격증</span>
               </div>
               <h1>
@@ -161,7 +161,7 @@ export function HomeClient() {
                     상담 가능
                   </span>
                 </div>
-                <p className="signal-title">현재 청주 지점 실시간 안내</p>
+                <p className="signal-title">청주 컴퓨터학원 실시간 안내</p>
                 <ul className="signal-list">
                   <li>
                     <span>상담 가능 시간</span>
@@ -279,7 +279,7 @@ export function HomeClient() {
                 실제 수강과목 기준으로 골라보세요.
               </h2>
               <p>
-                원하는 분야 탭을 누르면 청주 지점의 {COURSES.length}개 수강과목별 상세 STEP
+                원하는 분야 탭을 누르면 청주 컴퓨터학원의 {COURSES.length}개 수강과목별 상세 STEP
                 커리큘럼을 바로 확인할 수 있습니다.
               </p>
             </div>
@@ -369,7 +369,7 @@ export function HomeClient() {
             <div className="section-head">
               <span className="eyebrow">REAL RESULTS &amp; REVIEWS · CHEONGJU</span>
               <h2>
-                청주 지점 수강생 결과물과
+                청주 컴퓨터학원 수강생 결과물과
                 <br />
                 실제 변화의 기록
               </h2>
@@ -386,7 +386,7 @@ export function HomeClient() {
                 />
                 <div className="result-card-body">
                   <div className="result-card-meta">
-                    <span className="tag-cyan">청주점 · AI · 웹</span>
+                    <span className="tag-cyan">AI · 웹 서비스</span>
                     <span>김○○ 수강생</span>
                   </div>
                   <h4>React + Supabase 웹 포트폴리오</h4>
@@ -407,7 +407,7 @@ export function HomeClient() {
                 />
                 <div className="result-card-body">
                   <div className="result-card-meta">
-                    <span className="tag-cyan">청주점 · 영상 · 3D</span>
+                    <span className="tag-cyan">영상 · 3D 모션</span>
                     <span>박○○ 수강생</span>
                   </div>
                   <h4>C4D 3D 모션 &amp; 쇼츠 포트폴리오</h4>
@@ -428,7 +428,7 @@ export function HomeClient() {
                 />
                 <div className="result-card-body">
                   <div className="result-card-meta">
-                    <span className="tag-cyan">청주점 · 건축 · 인테리어</span>
+                    <span className="tag-cyan">건축 · 인테리어</span>
                     <span>윤○○ 수강생</span>
                   </div>
                   <h4>상업공간 인테리어 3D 렌더링</h4>

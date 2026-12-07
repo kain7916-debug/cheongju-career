@@ -3,11 +3,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "청주 커리어랩 | SBS아카데미 청주 1-1팀 맞춤 진로·수강료·국비 조회",
-    template: "%s | 청주 커리어랩",
+    default: "청주 컴퓨터학원 커리어랩 | 맞춤 진로·수강료·국비 조회",
+    template: "%s | 청주 컴퓨터학원 커리어랩",
   },
   description:
-    "청주 컴퓨터·디자인·영상·AI·건축·반도체 실무 교육. 30초 맞춤 진단, 툴 단축키·설치 가이드, 청주 지점 수강료 및 국비지원 1분 조회.",
+    "청주 컴퓨터학원 커리어랩. AI·영상·디자인·웹·캐드·인테리어·반도체·자격증 실무 교육. 30초 맞춤 진단, 툴 단축키 가이드, 수강료 및 국비지원 1분 조회.",
 };
 
 export default function RootLayout({

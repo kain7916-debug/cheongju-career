@@ -12,8 +12,8 @@ export function Header() {
         <Link href="/" className="brand">
           <span className="brand-mark">CJ</span>
           <span className="brand-text">
-            <strong>청주 커리어랩</strong>
-            <small>SBS Cheongju · Team 1-1</small>
+            <strong>청주 컴퓨터학원 커리어랩</strong>
+            <small>Cheongju Computer Academy</small>
           </span>
         </Link>
 

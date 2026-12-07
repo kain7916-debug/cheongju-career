@@ -580,7 +580,7 @@ export const COURSES: CourseItem[] = SEEDS.map((seed) => {
     targetAudience: [
       `${seed.title}을 기초부터 체계적으로 배우고 싶은 비전공자·입문자`,
       "혼자 독학하다가 실무 적용이나 결과물 마감이 막힌 분",
-      "청주 지점에서 1:1 진로·시간표·국비지원 안내를 함께 받고 싶은 분",
+      "청주 컴퓨터학원 커리어랩에서 1:1 진로·시간표·국비지원 안내를 함께 받고 싶은 분",
     ],
     outcomes: [
       {
