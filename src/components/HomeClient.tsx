@@ -12,6 +12,7 @@ import { TOOL_GUIDES } from "@/data/guides";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ConsultSection } from "./ConsultSection";
+import { LocationSection } from "./LocationSection";
 
 type StatusId = "jobseeker" | "worker" | "univ" | "student";
 
@@ -493,7 +494,10 @@ export function HomeClient() {
           </div>
         </section>
 
-        {/* 6. 이원화 1분 상담·DB 신청 */}
+        {/* 6. 오시는 길 & 버스 노선 */}
+        <LocationSection />
+
+        {/* 7. 이원화 1분 상담·DB 신청 */}
         <ConsultSection
           defaultInterest={consultInterest}
           selectedCourse={selectedCourse}

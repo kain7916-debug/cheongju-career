@@ -1486,6 +1486,126 @@ a {
   font-weight: 800;
 }
 
+/* Location & Bus Routes */
+.location-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.map-card {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  min-height: 340px;
+  display: flex;
+}
+
+.naver-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+}
+
+.map-placeholder {
+  width: 100%;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(0, 185, 200, 0.16), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+.map-pin-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  background: rgba(0, 185, 200, 0.14);
+  border: 1px solid rgba(0, 185, 200, 0.35);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.map-placeholder h3 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.map-placeholder p {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.map-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.bus-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.bus-card-head h3 {
+  font-size: 20px;
+  margin: 8px 0 4px;
+}
+
+.bus-card-head p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.bus-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.bus-group {
+  display: grid;
+  gap: 8px;
+}
+
+.bus-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bus-num {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.bus-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .db-preview {
   background: var(--dark);
   color: #7ee787;
@@ -1531,7 +1651,8 @@ a {
   .syllabus-grid,
   .outcome-grid,
   .support-layout,
-  .support-grid {
+  .support-grid,
+  .location-layout {
     grid-template-columns: 1fr;
   }
 }

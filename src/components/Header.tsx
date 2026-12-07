@@ -22,7 +22,7 @@ export function Header() {
           <Link href="/#curriculum">커리큘럼</Link>
           <Link href="/#guides">툴 가이드</Link>
           <Link href="/#reviews">수강생 후기</Link>
-          <Link href="/#consult">오시는 길</Link>
+          <Link href="/#location">오시는 길</Link>
         </nav>
 
         <div className="header-actions">
@@ -60,9 +60,9 @@ export function Header() {
           <Link href="/#reviews" onClick={() => setDrawerOpen(false)}>
             수강생 리얼 후기
           </Link>
-          <a href="#consult" onClick={() => setDrawerOpen(false)}>
-            1분 수강료 조회 &amp; 오시는 길
-          </a>
+          <Link href="/#location" onClick={() => setDrawerOpen(false)}>
+            오시는 길 &amp; 버스 노선
+          </Link>
         </div>
       )}
     </header>
