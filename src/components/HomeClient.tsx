@@ -32,47 +32,47 @@ const DIAG_MAP: Record<
     title: "비개발자도 바로 쓰는 AI 실무 & 바이브코딩",
     desc: "AI 기초부터 클로드 바이브코딩, 노션 업무자동화, ComfyUI, AI 에이전트, AICE 자격증까지 실전 결과물을 만듭니다.",
     tools: "ChatGPT · Claude · ComfyUI · Notion",
-    duration: "약 1~3개월 (단기 실무)",
+    duration: "기초 ~ 실전 자동화",
   },
   video: {
     trackLabel: "영상편집 · 유튜브 · 모션",
-    badge: "추천 트랙 · 영상 · 유튜브 · CG",
+    badge: "추천 분야 · 영상 · 유튜브 · CG",
     title: "컷편집부터 AI 유튜브 · C4D 모션 완성",
-    desc: "프리미어·애펙 정규, AI 숏폼·롱폼 올인원, C4D 3개월, 크몽 영상 프리랜서 및 CG/마야 과정으로 연결됩니다.",
+    desc: "프리미어 프로, 애프터 이펙트, AI 숏폼·롱폼 올인원, C4D, 크몽 영상 프리랜서 및 CG/마야 과목으로 연결됩니다.",
     tools: "Premiere · AE · C4D · AI 영상",
-    duration: "약 2~4개월 (집중반 가능)",
+    duration: "입문 ~ 포트폴리오",
   },
   design: {
     trackLabel: "디자인 · 웹 · UI/UX",
-    badge: "추천 트랙 · 디자인 · 웹 · 웹툰",
+    badge: "추천 분야 · 디자인 · 웹 · 웹툰",
     title: "포토샵·피그마·UI/UX 포트폴리오 로드맵",
-    desc: "포토샵·일러스트 믹스, DTP 시각편집, 피그마 AI 랜딩페이지, 웹1·2·3, 12일 아트웍 및 웹툰 과정까지 지원합니다.",
+    desc: "포토샵·일러스트 기초/심화, 시각·편집 디자인, 피그마, 웹1·2·3, 드로잉 아트웍 및 웹툰 과목까지 지원합니다.",
     tools: "포토샵 · 일러스트 · 피그마 · 클립스튜디오",
-    duration: "약 3~5개월 (주 2~3회)",
+    duration: "기초 ~ 포트폴리오",
   },
   arch: {
     trackLabel: "건축 · 기계 · 반도체",
-    badge: "추천 트랙 · 건축 · 기계 · 반도체",
-    title: "인테리어·BIM·기계설계·반도체 실무 트랙",
-    desc: "인테리어 정규, Revit BIM, 기계·제품 설계부터 반도체 엔지니어 프로젝트까지 취업 직결 커리큘럼입니다.",
+    badge: "추천 분야 · 건축 · 기계 · 반도체",
+    title: "캐드·인테리어3D·기계설계·반도체 실무",
+    desc: "오토캐드, 인테리어 3D, 실내건축 자격증, Revit BIM, 기계제도 CAD, 인벤터, 반도체 엔지니어 프로젝트 과목입니다.",
     tools: "AutoCAD · Revit · SketchUp · 반도체",
-    duration: "약 3~5개월 (정규/취업반)",
+    duration: "실무 ~ 자격증 · 취업",
   },
   biz: {
     trackLabel: "창업 · 프리랜서 · 소상공인",
-    badge: "추천 트랙 · 1인 창업 · 수익화",
+    badge: "추천 분야 · 1인 창업 · 수익화",
     title: "창업·소상공인·프리랜서 실전 수익화",
-    desc: "1인 창업 마스터, 소상공인 마케팅, 크몽 프리랜서, AI 블로그 수익화 등 바로 매출로 연결되는 과정입니다.",
+    desc: "스타트업/소상공인 창업 마스터, 프리랜서 마스터, AI 블로그 수익화 등 바로 매출로 연결되는 과목입니다.",
     tools: "캔바 · AI 마케팅 · 블로그 · 크몽",
-    duration: "약 1~2개월 (실전 집중)",
+    duration: "실전 수익화 중심",
   },
   cert: {
     trackLabel: "자격증 · OA · 회계",
-    badge: "추천 트랙 · 자격증 단기 합격",
-    title: "컴활·실무 엑셀·전산세무회계 단기 완성",
-    desc: "컴퓨터활용능력 1·2급, 실무 엑셀, 자격증 정규반, 전산세무·회계, AICE Associate까지 빠르게 취득합니다.",
-    tools: "컴활 1·2급 · 엑셀 · 전산회계 · AICE",
-    duration: "약 1~2개월 (단기 집중)",
+    badge: "추천 분야 · 자격증 · 실무 OA",
+    title: "컴활·실무 엑셀·전산회계·세무 완성",
+    desc: "컴퓨터 기초, 실무 엑셀, ITQ, MOS, 컴활 1·2급, ERP 인사·회계, 전산회계 1급, 전산세무 2급 과목입니다.",
+    tools: "컴활 1·2급 · 엑셀 · 전산회계 · 세무",
+    duration: "기초 ~ 자격 취득",
   },
 };
 
@@ -86,18 +86,16 @@ const FUNDING_TEXT: Record<StatusId, string> = {
 export function HomeClient() {
   const [goal, setGoal] = useState<TrackId>("ai");
   const [status, setStatus] = useState<StatusId>("jobseeker");
-  const [activeTrackModal, setActiveTrackModal] = useState<TrackId | null>(null);
+  const [activeSubjectTab, setActiveSubjectTab] = useState<TrackId>("ai");
   const [consultInterest, setConsultInterest] = useState("AI 실무 · 바이브코딩");
   const [selectedCourse, setSelectedCourse] = useState("");
 
   const currentDiag = DIAG_MAP[goal];
-  const modalTrack = TRACKS.find((t) => t.id === activeTrackModal);
-  const modalCourses = activeTrackModal ? getCoursesByTrack(activeTrackModal) : [];
+  const visibleSubjects = getCoursesByTrack(activeSubjectTab);
 
   function scrollToConsult(trackLabel: string, courseTitle = "") {
     setConsultInterest(trackLabel);
     setSelectedCourse(courseTitle);
-    setActiveTrackModal(null);
     document.getElementById("consult")?.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -254,7 +252,7 @@ export function HomeClient() {
                     <strong>{currentDiag.tools}</strong>
                   </div>
                   <div>
-                    <span>예상 기간</span>
+                    <span>학습 단계</span>
                     <strong>{currentDiag.duration}</strong>
                   </div>
                 </div>
@@ -270,62 +268,73 @@ export function HomeClient() {
           </div>
         </section>
 
-        {/* 3. 핵심 커리큘럼 Bento Grid */}
+        {/* 3. 수강과목별 커리큘럼 탐색 (학과 묶음 없이 과목 단위) */}
         <section className="section-white" id="curriculum">
           <div className="container">
             <div className="section-head">
-              <span className="eyebrow">CURRICULUM MAP · CHEONGJU</span>
+              <span className="eyebrow">SUBJECT CURRICULUM · CHEONGJU</span>
               <h2>
-                청주 지점 6대 핵심 트랙,
+                학과로 묶지 않고,
                 <br />
-                원하는 과정의 상세 커리큘럼을 바로 확인하세요.
+                실제 수강과목 기준으로 골라보세요.
               </h2>
               <p>
-                외부 링크 이탈 없이 사이트 안에서 38개 세부 과정의 커리큘럼과 수강료 조회를
-                한 번에 이용할 수 있습니다.
+                원하는 분야 탭을 누르면 청주 지점의 {COURSES.length}개 수강과목별 상세 STEP
+                커리큘럼을 바로 확인할 수 있습니다.
               </p>
             </div>
 
-            <div className="bento-grid">
+            <div className="switcher-tabs" role="tablist" style={{ marginBottom: 24 }}>
               {TRACKS.map((track) => {
                 const count = getCoursesByTrack(track.id).length;
                 return (
-                  <article
+                  <button
                     key={track.id}
-                    className={`bento-card ${track.featured ? "bento-featured" : ""}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeSubjectTab === track.id}
+                    className={`switcher-tab ${activeSubjectTab === track.id ? "is-active" : ""}`}
+                    onClick={() => setActiveSubjectTab(track.id)}
                   >
-                    <div>
-                      <span className="bento-num">
-                        {track.num} ({count}개 과정)
-                      </span>
-                      <h3>{track.title}</h3>
-                      <p>{track.description}</p>
-                      <div className="tool-pills">
-                        {track.pills.map((pill) => (
-                          <span key={pill}>{pill}</span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="card-actions">
-                      <button
-                        type="button"
-                        className={track.featured ? "btn btn-cyan-outline btn-sm" : "btn-text"}
-                        onClick={() => setActiveTrackModal(track.id)}
-                      >
-                        세부 과정 {count}개 보기
-                      </button>
-                      <button
-                        type="button"
-                        className="card-link"
-                        style={{ background: "none", border: "none", cursor: "pointer" }}
-                        onClick={() => scrollToConsult(track.selectLabel)}
-                      >
-                        수강료 조회 →
-                      </button>
-                    </div>
-                  </article>
+                    {track.selectLabel} ({count})
+                  </button>
                 );
               })}
+            </div>
+
+            <div className="subject-grid">
+              {visibleSubjects.map((course) => (
+                <article key={course.slug} className="subject-card">
+                  <div>
+                    <div className="subject-card-top">
+                      <span className="tag-cyan">{course.badge}</span>
+                      <span className="subject-step-count">
+                        총 {course.syllabus.length} STEP
+                      </span>
+                    </div>
+                    <h3>{course.title}</h3>
+                    <p>{course.summary}</p>
+                    <div className="tool-pills">
+                      {course.tools.slice(0, 4).map((tool) => (
+                        <span key={tool}>{tool}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="card-actions">
+                    <Link href={`/courses/${course.slug}`} className="btn-text">
+                      STEP 커리큘럼 보기
+                    </Link>
+                    <button
+                      type="button"
+                      className="card-link"
+                      style={{ background: "none", border: "none", cursor: "pointer" }}
+                      onClick={() => scrollToConsult(course.trackLabel, course.title)}
+                    >
+                      수강료 조회 →
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -389,7 +398,7 @@ export function HomeClient() {
                 </div>
               </Link>
 
-              <Link href="/courses/c4d-3months" className="result-card">
+              <Link href="/courses/c4d" className="result-card">
                 <img
                   src="/images/result-video.jpg"
                   alt="C4D 3D 모션그래픽 아트워크 결과물"
@@ -410,7 +419,7 @@ export function HomeClient() {
                 </div>
               </Link>
 
-              <Link href="/courses/interior-design" className="result-card">
+              <Link href="/courses/interior-3d" className="result-card">
                 <img
                   src="/images/result-arch.jpg"
                   alt="스케치업 및 엔스케이프 인테리어 3D 투시도 결과물"
@@ -528,53 +537,6 @@ export function HomeClient() {
       </main>
 
       <Footer />
-
-      {/* 세부 과정 탐색 모달 */}
-      {activeTrackModal && modalTrack && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setActiveTrackModal(null);
-          }}
-        >
-          <div className="modal-card modal-wide">
-            <button
-              type="button"
-              className="modal-close"
-              aria-label="닫기"
-              onClick={() => setActiveTrackModal(null)}
-            >
-              ✕
-            </button>
-            <span className="tag-cyan">{modalTrack.num}</span>
-            <h3 style={{ marginTop: 10 }}>{modalTrack.title}</h3>
-            <p className="modal-sub">
-              외부 이탈 없이 상세 커리큘럼을 확인하거나 바로 수강료를 조회할 수 있습니다.
-            </p>
-            <div className="curr-list">
-              {modalCourses.map((c) => (
-                <div key={c.slug} className="curr-item">
-                  <strong>{c.title}</strong>
-                  <div className="curr-item-actions">
-                    <Link href={`/courses/${c.slug}`} className="curr-link-btn">
-                      상세 보기
-                    </Link>
-                    <button
-                      type="button"
-                      className="curr-consult-btn"
-                      onClick={() => scrollToConsult(c.trackLabel, c.title)}
-                    >
-                      수강료 조회
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

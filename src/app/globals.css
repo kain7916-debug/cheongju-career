@@ -560,6 +560,49 @@ a {
   font-size: 14px;
 }
 
+/* Subject Grid */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.subject-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.subject-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.subject-step-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.subject-card h3 {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.subject-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
 /* Bento Curriculum */
 .bento-grid {
   display: grid;
@@ -1482,6 +1525,7 @@ a {
   .diag-box,
   .consult-layout,
   .bento-grid,
+  .subject-grid,
   .guide-chips,
   .results-grid,
   .syllabus-grid,

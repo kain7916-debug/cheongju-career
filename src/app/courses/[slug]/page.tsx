@@ -83,7 +83,7 @@ export default async function CourseDetailPage({
                 <p className="signal-title">수업 핵심 요약</p>
                 <ul className="signal-list">
                   <li>
-                    <span>학습 기간</span>
+                    <span>커리큘럼 구성</span>
                     <strong>{course.duration}</strong>
                   </li>
                   <li>
