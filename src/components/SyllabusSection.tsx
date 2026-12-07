@@ -52,7 +52,7 @@ export function SyllabusSection({ syllabus, totalHours }: SyllabusSectionProps) 
           <div style={{ marginTop: 28, textAlign: "center" }}>
             <button
               type="button"
-              className="btn btn-amber"
+              className="btn btn-cyan-outline"
               onClick={() => setExpanded((prev) => !prev)}
             >
               {expanded
@@ -61,6 +61,20 @@ export function SyllabusSection({ syllabus, totalHours }: SyllabusSectionProps) 
             </button>
           </div>
         )}
+
+        {/* 중간 전환 CTA 띠 배너 */}
+        <div className="mid-cta-strip">
+          <div>
+            <span className="eyebrow" style={{ marginBottom: 4 }}>
+              QUICK CHECK · CHEONGJU
+            </span>
+            <strong>이 과정, 내 조건으로 수강료와 개강일이 궁금하다면?</strong>
+            <p>국비지원·방학특강 할인 여부와 평일·주말 시간표를 1분 만에 확인해 드립니다.</p>
+          </div>
+          <a href="#consult" className="btn btn-amber">
+            1분 수강료·시간표 조회하기 →
+          </a>
+        </div>
       </div>
     </section>
   );

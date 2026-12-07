@@ -106,7 +106,65 @@ export default async function CourseDetailPage({
           </div>
         </section>
 
-        {/* Syllabus (시수별 상세 커리큘럼) */}
+        {/* 2. 추천 대상 & 청주 지점 4대 지원 */}
+        <section className="section-white" id="support">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">WHO &amp; SUPPORT · CHEONGJU</span>
+              <h2>
+                이런 분들이 배우시면 딱 맞고,
+                <br />
+                청주 지점 4대 지원으로 끝까지 함께합니다.
+              </h2>
+              <p>수강 전 고민되는 시간표·난이도·사후관리까지 청주 1-1팀이 직접 챙겨드립니다.</p>
+            </div>
+
+            <div className="support-layout">
+              <div className="target-card">
+                <div>
+                  <span className="tag-cyan" style={{ marginBottom: 12 }}>
+                    추천 대상
+                  </span>
+                  <h3>{course.title}, 이런 분께 추천합니다</h3>
+                </div>
+                <ul className="target-list">
+                  {course.targetAudience.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                  <li>평일 오전/오후/저녁 또는 주말 중 내 일정에 맞춰 수강하고 싶은 분</li>
+                </ul>
+                <a href="#consult" className="btn btn-amber btn-full">
+                  내 일정에 맞는 시간표 조회하기 →
+                </a>
+              </div>
+
+              <div className="support-grid">
+                <article className="support-item">
+                  <span>SUPPORT 01</span>
+                  <strong>1:1 전담 멘토링 · 과정 설계</strong>
+                  <p>목표(취업·이직·자격증)에 맞춰 불필요한 과목 없이 최단 루트를 설계합니다.</p>
+                </article>
+                <article className="support-item">
+                  <span>SUPPORT 02</span>
+                  <strong>최신 실습 환경 · 자습실 제공</strong>
+                  <p>수업 시간 외에도 청주 지점 자습실과 실습 장비를 자유롭게 이용할 수 있습니다.</p>
+                </article>
+                <article className="support-item">
+                  <span>SUPPORT 03</span>
+                  <strong>단계별 복습 &amp; 피드백 케어</strong>
+                  <p>비전공자도 중간에 놓치지 않도록 핵심 예제 복습과 개별 피드백을 지원합니다.</p>
+                </article>
+                <article className="support-item">
+                  <span>SUPPORT 04</span>
+                  <strong>국비지원 · 취업 · 자격증 연계</strong>
+                  <p>국민내일배움카드 적용 여부 확인부터 자소서·포트폴리오·취업 상담까지 연결합니다.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Syllabus (시수별 상세 커리큘럼 + 중간 CTA) */}
         <SyllabusSection syllabus={course.syllabus} totalHours={course.totalHours} />
 
         {/* Outcomes */}
