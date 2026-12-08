@@ -586,17 +586,17 @@ export const COURSES: CourseItem[] = SEEDS.map((seed) => {
       {
         title: "실무 중심 핵심 결과물",
         desc: `${seed.tools.slice(0, 2).join(", ")} 기반의 완성도 높은 실습 포트폴리오를 직접 제작합니다.`,
-        image: TRACK_IMAGES[seed.trackId],
+        image: "/images/space/lab-03.jpg",
       },
       {
         title: "1:1 멘토링 & 피드백",
         desc: "진도만 나가는 수업이 아니라 목표(취업/자격증/실무)에 맞춰 방향을 함께 잡습니다.",
-        image: "/images/space/class-01.jpg",
+        image: "/images/space/class-04.jpg",
       },
       {
         title: "수료 후 바로 쓰는 역량",
         desc: "현업에서 통하는 파일 정리, 단축키, 제작 노하우까지 함께 가져갑니다.",
-        image: "/images/space/lab-01.jpg",
+        image: "/images/space/detail-02.jpg",
       },
     ],
   };
