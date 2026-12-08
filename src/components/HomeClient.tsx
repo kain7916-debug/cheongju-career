@@ -152,7 +152,7 @@ export function HomeClient() {
             <aside className="signal-card">
               <img
                 src="/images/space/hero-main.jpg"
-                alt="청주 커리어랩 수평 구도 최신 강의실 전경"
+                alt="청주 캠퍼스 인포메이션 및 상담 라운지 전경"
                 className="signal-cover"
               />
               <div className="signal-body">
