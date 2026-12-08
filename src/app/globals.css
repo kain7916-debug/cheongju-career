@@ -460,6 +460,24 @@ a {
   gap: 24px;
 }
 
+.diag-steps-compact {
+  padding: 24px;
+  gap: 18px;
+}
+
+.diag-steps-compact .step-label {
+  margin-bottom: 8px;
+}
+
+.diag-steps-compact .chip-group {
+  gap: 8px;
+}
+
+.choice-chip-sm {
+  padding: 7px 13px;
+  font-size: 13px;
+}
+
 .step-label {
   display: block;
   font-size: 13px;

@@ -17,6 +17,37 @@ import { LocationSection } from "./LocationSection";
 
 type StatusId = "jobseeker" | "worker" | "univ" | "student";
 
+const PURPOSES = [
+  "취업 · 포트폴리오",
+  "이직 · 업무 활용",
+  "자격증 취득",
+  "대학 · 입시 준비",
+  "취미 · 진로 탐색",
+] as const;
+
+const LEVELS = [
+  "처음 배우는 단계",
+  "조금 접해본 적 있음",
+  "독학 · 학교에서 배움",
+  "자격증 · 실무 경험 있음",
+] as const;
+
+const START_TIMINGS = [
+  "바로 시작",
+  "1개월 이내",
+  "1~3개월 이내",
+  "일정 확인 후 결정",
+] as const;
+
+const TIME_SLOTS = ["평일 오전", "평일 오후", "평일 저녁", "주말"] as const;
+
+const STUDY_PERIODS = [
+  "1개월 이내",
+  "1~3개월",
+  "3~6개월",
+  "6개월 이상 · 목표까지",
+] as const;
+
 const DIAG_MAP: Record<
   TrackId,
   {
@@ -87,13 +118,29 @@ const FUNDING_TEXT: Record<StatusId, string> = {
 
 export function HomeClient() {
   const [goal, setGoal] = useState<TrackId>("ai");
+  const [purpose, setPurpose] = useState<string>(PURPOSES[0]);
   const [status, setStatus] = useState<StatusId>("jobseeker");
+  const [level, setLevel] = useState<string>(LEVELS[0]);
+  const [startTiming, setStartTiming] = useState<string>(START_TIMINGS[0]);
+  const [timeSlots, setTimeSlots] = useState<string[]>(["평일 저녁"]);
+  const [studyPeriod, setStudyPeriod] = useState<string>(STUDY_PERIODS[1]);
   const [activeSubjectTab, setActiveSubjectTab] = useState<TrackId>("ai");
   const [consultInterest, setConsultInterest] = useState("AI 실무 · 바이브코딩");
   const [selectedCourse, setSelectedCourse] = useState("");
 
   const currentDiag = DIAG_MAP[goal];
   const visibleSubjects = getCoursesByTrack(activeSubjectTab);
+
+  const diagSummary = `${currentDiag.trackLabel} / 목적:${purpose} / 상황:${status} / 수준:${level} / 시작:${startTiming} / 시간:${timeSlots.join(",")} / 기간:${studyPeriod}`;
+
+  function toggleTimeSlot(slot: string) {
+    setTimeSlots((prev) => {
+      if (prev.includes(slot)) {
+        return prev.length > 1 ? prev.filter((s) => s !== slot) : prev;
+      }
+      return [...prev, slot];
+    });
+  }
 
   function scrollToConsult(trackLabel: string, courseTitle = "") {
     setConsultInterest(trackLabel);
@@ -186,29 +233,32 @@ export function HomeClient() {
           </div>
         </section>
 
-        {/* 2. 30초 자가진단 */}
+        {/* 2. 30초 자가진단 (My Learning Check 간추림) */}
         <section className="section-paper" id="diagnosis">
           <div className="container">
             <div className="section-head">
-              <span className="eyebrow">30-SECOND DIAGNOSIS</span>
+              <span className="eyebrow">30-SECOND DIAGNOSIS · MY LEARNING CHECK</span>
               <h2>
-                나에게 맞는 과정과 국비지원 여부,
+                나에게 맞는 과정과 학습 방향,
                 <br />
-                30초 만에 확인하세요.
+                30초 만에 체크해 보세요.
               </h2>
-              <p>두 가지만 선택하면 추천 트랙과 예상 학습 기간을 바로 정리해 드립니다.</p>
+              <p>
+                목적·수준·가능 시간대만 간단히 체크하면 맞춤 추천 과정과 예상 학습 플랜을 바로
+                정리해 드립니다.
+              </p>
             </div>
 
             <div className="diag-box">
-              <div className="diag-steps">
+              <div className="diag-steps diag-steps-compact">
                 <div className="diag-step">
-                  <span className="step-label">STEP 01 · 지금 가장 원하는 목표는?</span>
+                  <span className="step-label">01 · 배우고 싶은 관심 분야는?</span>
                   <div className="chip-group">
                     {TRACKS.map((t) => (
                       <button
                         key={t.id}
                         type="button"
-                        className={`choice-chip ${goal === t.id ? "is-active" : ""}`}
+                        className={`choice-chip choice-chip-sm ${goal === t.id ? "is-active" : ""}`}
                         onClick={() => setGoal(t.id)}
                       >
                         {t.selectLabel}
@@ -218,12 +268,28 @@ export function HomeClient() {
                 </div>
 
                 <div className="diag-step">
-                  <span className="step-label">STEP 02 · 현재 나의 상황은?</span>
+                  <span className="step-label">02 · 방문 목적과 기대하는 결과는?</span>
                   <div className="chip-group">
+                    {PURPOSES.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        className={`choice-chip choice-chip-sm ${purpose === p ? "is-active" : ""}`}
+                        onClick={() => setPurpose(p)}
+                      >
+                        {p}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="diag-step">
+                  <span className="step-label">03 · 현재 상황 &amp; 관련 분야 학습 수준은?</span>
+                  <div className="chip-group" style={{ marginBottom: 8 }}>
                     {(
                       [
                         ["jobseeker", "취준생 · 이직 준비"],
-                        ["worker", "직장인 (퇴근 후/주말)"],
+                        ["worker", "직장인"],
                         ["univ", "대학생 · 휴학생"],
                         ["student", "중 · 고등학생"],
                       ] as [StatusId, string][]
@@ -231,10 +297,68 @@ export function HomeClient() {
                       <button
                         key={id}
                         type="button"
-                        className={`choice-chip ${status === id ? "is-active" : ""}`}
+                        className={`choice-chip choice-chip-sm ${status === id ? "is-active" : ""}`}
                         onClick={() => setStatus(id)}
                       >
                         {label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="chip-group">
+                    {LEVELS.map((lv) => (
+                      <button
+                        key={lv}
+                        type="button"
+                        className={`choice-chip choice-chip-sm ${level === lv ? "is-active" : ""}`}
+                        onClick={() => setLevel(lv)}
+                      >
+                        {lv}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="diag-step">
+                  <span className="step-label">04 · 희망 시작 시기 &amp; 수업 가능 시간대 (복수 선택)</span>
+                  <div className="chip-group" style={{ marginBottom: 8 }}>
+                    {START_TIMINGS.map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        className={`choice-chip choice-chip-sm ${startTiming === st ? "is-active" : ""}`}
+                        onClick={() => setStartTiming(st)}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="chip-group">
+                    {TIME_SLOTS.map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        className={`choice-chip choice-chip-sm ${
+                          timeSlots.includes(slot) ? "is-active" : ""
+                        }`}
+                        onClick={() => toggleTimeSlot(slot)}
+                      >
+                        {slot}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="diag-step">
+                  <span className="step-label">05 · 생각하시는 학습 기간은?</span>
+                  <div className="chip-group">
+                    {STUDY_PERIODS.map((pd) => (
+                      <button
+                        key={pd}
+                        type="button"
+                        className={`choice-chip choice-chip-sm ${studyPeriod === pd ? "is-active" : ""}`}
+                        onClick={() => setStudyPeriod(pd)}
+                      >
+                        {pd}
                       </button>
                     ))}
                   </div>
@@ -242,28 +366,44 @@ export function HomeClient() {
               </div>
 
               <div className="diag-result">
-                <div className="result-badge-row">
-                  <span className="tag-cyan">{currentDiag.badge}</span>
-                  <span className="tag-green">{FUNDING_TEXT[status]}</span>
+                <div>
+                  <div className="result-badge-row" style={{ marginBottom: 12 }}>
+                    <span className="tag-cyan">{currentDiag.badge}</span>
+                    <span className="tag-green">{FUNDING_TEXT[status]}</span>
+                  </div>
+                  <h3>{currentDiag.title}</h3>
+                  <p style={{ marginTop: 8 }}>{currentDiag.desc}</p>
                 </div>
-                <h3>{currentDiag.title}</h3>
-                <p>{currentDiag.desc}</p>
+
                 <div className="result-meta">
                   <div>
                     <span>추천 툴</span>
                     <strong>{currentDiag.tools}</strong>
                   </div>
                   <div>
-                    <span>학습 단계</span>
-                    <strong>{currentDiag.duration}</strong>
+                    <span>목적 · 현재 수준</span>
+                    <strong>
+                      {purpose} · {level}
+                    </strong>
+                  </div>
+                  <div>
+                    <span>시작 시기 · 학습 기간</span>
+                    <strong>
+                      {startTiming} · {studyPeriod}
+                    </strong>
+                  </div>
+                  <div>
+                    <span>가능 시간대</span>
+                    <strong>{timeSlots.join(", ")}</strong>
                   </div>
                 </div>
+
                 <button
                   type="button"
                   className="btn btn-amber"
                   onClick={() => scrollToConsult(currentDiag.trackLabel)}
                 >
-                  이 조건으로 수강료·시간표 조회하기 →
+                  체크한 조건으로 수강료·시간표 조회 →
                 </button>
               </div>
             </div>
@@ -601,7 +741,7 @@ export function HomeClient() {
         <ConsultSection
           defaultInterest={consultInterest}
           selectedCourse={selectedCourse}
-          diagContext={`${goal} / ${status}`}
+          diagContext={diagSummary}
           sourcePage="메인 페이지 (/)"
         />
 
