@@ -9,6 +9,7 @@ import {
   getCoursesByTrack,
 } from "@/data/courses";
 import { TOOL_GUIDES } from "@/data/guides";
+import { SPACE_GALLERY } from "@/data/stepSamples";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { ConsultSection } from "./ConsultSection";
@@ -150,8 +151,8 @@ export function HomeClient() {
 
             <aside className="signal-card">
               <img
-                src="/images/hero-studio.jpg"
-                alt="청주 커리어랩 디자인·AI 실무 작업 환경"
+                src="/images/space/lab-01.jpg"
+                alt="청주 커리어랩 듀얼 모니터·타블렛 실습실 전경"
                 className="signal-cover"
               />
               <div className="signal-body">
@@ -378,31 +379,31 @@ export function HomeClient() {
             </div>
 
             <div className="results-grid">
-              <Link href="/courses/claude-vibe-coding" className="result-card">
+              <Link href="/courses/comfyui-ai-artwork" className="result-card">
                 <img
-                  src="/images/result-ui-ai.jpg"
-                  alt="React 및 Supabase AI 웹 포트폴리오 결과물"
+                  src="/images/works/edu_eduAi.jpg"
+                  alt="AI 이미지 생성 및 프롬프트 디렉팅 수강생 포트폴리오"
                   className="result-thumb"
                   loading="lazy"
                 />
                 <div className="result-card-body">
                   <div className="result-card-meta">
-                    <span className="tag-cyan">AI · 웹 서비스</span>
+                    <span className="tag-cyan">AI · 아트웍</span>
                     <span>김○○ 수강생</span>
                   </div>
-                  <h4>React + Supabase 웹 포트폴리오</h4>
+                  <h4>AI 이미지 생성 &amp; 프롬프트 디렉팅</h4>
                   <div className="tool-pills">
-                    <span>Claude Code</span>
-                    <span>React</span>
-                    <span>Supabase</span>
+                    <span>ComfyUI</span>
+                    <span>Midjourney</span>
+                    <span>Photoshop</span>
                   </div>
                 </div>
               </Link>
 
               <Link href="/courses/c4d" className="result-card">
                 <img
-                  src="/images/result-video.jpg"
-                  alt="C4D 3D 모션그래픽 아트워크 결과물"
+                  src="/images/works/edu_eduCg.jpg"
+                  alt="C4D 및 에펙 3D 모션그래픽 수강생 포트폴리오"
                   className="result-thumb"
                   loading="lazy"
                 />
@@ -411,7 +412,7 @@ export function HomeClient() {
                     <span className="tag-cyan">영상 · 3D 모션</span>
                     <span>박○○ 수강생</span>
                   </div>
-                  <h4>C4D 3D 모션 &amp; 쇼츠 포트폴리오</h4>
+                  <h4>C4D 3D 모션 &amp; VFX 아트워크</h4>
                   <div className="tool-pills">
                     <span>Cinema 4D</span>
                     <span>After Effects</span>
@@ -422,8 +423,8 @@ export function HomeClient() {
 
               <Link href="/courses/interior-3d" className="result-card">
                 <img
-                  src="/images/result-arch.jpg"
-                  alt="스케치업 및 엔스케이프 인테리어 3D 투시도 결과물"
+                  src="/images/works/portfolio007.jpg"
+                  alt="건축 인테리어 3D 투시도 렌더링 수강생 포트폴리오"
                   className="result-thumb"
                   loading="lazy"
                 />
@@ -437,6 +438,69 @@ export function HomeClient() {
                     <span>AutoCAD</span>
                     <span>SketchUp</span>
                     <span>Enscape</span>
+                  </div>
+                </div>
+              </Link>
+
+              <Link href="/courses/editorial-design" className="result-card">
+                <img
+                  src="/images/works/portfolio002.jpg"
+                  alt="시각 편집 및 브랜드 패키지 디자인 수강생 포트폴리오"
+                  className="result-thumb"
+                  loading="lazy"
+                />
+                <div className="result-card-body">
+                  <div className="result-card-meta">
+                    <span className="tag-cyan">시각 · 패키지</span>
+                    <span>최○○ 수강생</span>
+                  </div>
+                  <h4>브랜드 패키지 &amp; 로고 아이덴티티</h4>
+                  <div className="tool-pills">
+                    <span>Illustrator</span>
+                    <span>Photoshop</span>
+                    <span>InDesign</span>
+                  </div>
+                </div>
+              </Link>
+
+              <Link href="/courses/uxui-design" className="result-card">
+                <img
+                  src="/images/works/edu_eduUIUX.jpg"
+                  alt="UX UI 및 웹 디자인 수강생 포트폴리오"
+                  className="result-thumb"
+                  loading="lazy"
+                />
+                <div className="result-card-body">
+                  <div className="result-card-meta">
+                    <span className="tag-cyan">웹 · UI/UX</span>
+                    <span>정○○ 수강생</span>
+                  </div>
+                  <h4>UX/UI 서비스 설계 &amp; 프로토타입</h4>
+                  <div className="tool-pills">
+                    <span>Figma</span>
+                    <span>UI/UX</span>
+                    <span>HTML/CSS</span>
+                  </div>
+                </div>
+              </Link>
+
+              <Link href="/courses/artwork-12days-a" className="result-card">
+                <img
+                  src="/images/works/portfolio005.jpg"
+                  alt="디자인 아트웍 일러스트레이션 수강생 포트폴리오"
+                  className="result-thumb"
+                  loading="lazy"
+                />
+                <div className="result-card-body">
+                  <div className="result-card-meta">
+                    <span className="tag-cyan">아트웍 · 드로잉</span>
+                    <span>이○○ 수강생</span>
+                  </div>
+                  <h4>디지털 아트웍 &amp; 컨셉 일러스트</h4>
+                  <div className="tool-pills">
+                    <span>Photoshop</span>
+                    <span>타블렛 드로잉</span>
+                    <span>컬러링</span>
                   </div>
                 </div>
               </Link>
@@ -494,7 +558,43 @@ export function HomeClient() {
           </div>
         </section>
 
-        {/* 6. 오시는 길 & 버스 노선 */}
+        {/* 6. 실제 청주 캠퍼스 학습 공간 */}
+        <section className="section-paper" id="space">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">REAL CAMPUS SPACE · CHEONGJU</span>
+              <h2>
+                직접 확인하는 청주 캠퍼스,
+                <br />
+                실습실과 수업 현장
+              </h2>
+              <p>
+                가상 이미지가 아닌 실제 청주 캠퍼스의 듀얼 모니터 실습실, 1:1 피드백 수업, 라운지
+                및 세미나 공간입니다.
+              </p>
+            </div>
+
+            <div className="space-grid">
+              {SPACE_GALLERY.map((item) => (
+                <article key={item.image} className="space-card">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="space-thumb"
+                    loading="lazy"
+                  />
+                  <div className="space-card-body">
+                    <span className="tag-cyan">{item.tag}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. 오시는 길 & 버스 노선 */}
         <LocationSection />
 
         {/* 7. 이원화 1분 상담·DB 신청 */}

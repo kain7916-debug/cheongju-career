@@ -114,12 +114,12 @@ const TRACK_LABELS: Record<TrackId, string> = {
 };
 
 const TRACK_IMAGES: Record<TrackId, string> = {
-  ai: "/images/result-ui-ai.jpg",
-  video: "/images/result-video.jpg",
-  design: "/images/hero-studio.jpg",
-  arch: "/images/result-arch.jpg",
-  biz: "/images/result-ui-ai.jpg",
-  cert: "/images/hero-studio.jpg",
+  ai: "/images/works/edu_eduAi.jpg",
+  video: "/images/works/edu_eduCg.jpg",
+  design: "/images/works/portfolio002.jpg",
+  arch: "/images/works/portfolio007.jpg",
+  biz: "/images/works/edu_aimaster.jpg",
+  cert: "/images/works/edu_eduCertificate.jpg",
 };
 
 const SEEDS: CourseSeed[] = [
@@ -591,12 +591,12 @@ export const COURSES: CourseItem[] = SEEDS.map((seed) => {
       {
         title: "1:1 멘토링 & 피드백",
         desc: "진도만 나가는 수업이 아니라 목표(취업/자격증/실무)에 맞춰 방향을 함께 잡습니다.",
-        image: "/images/hero-studio.jpg",
+        image: "/images/space/class-01.jpg",
       },
       {
         title: "수료 후 바로 쓰는 역량",
         desc: "현업에서 통하는 파일 정리, 단축키, 제작 노하우까지 함께 가져갑니다.",
-        image: "/images/result-ui-ai.jpg",
+        image: "/images/space/lab-01.jpg",
       },
     ],
   };

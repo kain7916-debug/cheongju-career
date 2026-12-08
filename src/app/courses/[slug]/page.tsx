@@ -166,7 +166,12 @@ export default async function CourseDetailPage({
         </section>
 
         {/* 3. Syllabus (시수별 상세 커리큘럼 + 중간 CTA) */}
-        <SyllabusSection syllabus={course.syllabus} totalHours={course.totalHours} />
+        <SyllabusSection
+          syllabus={course.syllabus}
+          totalHours={course.totalHours}
+          trackId={course.trackId}
+          courseSlug={course.slug}
+        />
 
         {/* Outcomes */}
         <section className="section-white" id="outcomes">

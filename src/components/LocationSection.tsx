@@ -83,7 +83,7 @@ export function LocationSection() {
   }, []);
 
   return (
-    <section className="section-paper" id="location">
+    <section className="section-white" id="location">
       <div className="container">
         <div className="section-head">
           <span className="eyebrow">LOCATION &amp; BUS ROUTES</span>

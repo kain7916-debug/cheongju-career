@@ -1,14 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import type { SyllabusModule } from "@/data/courses";
+import type { SyllabusModule, TrackId } from "@/data/courses";
+import { getStepSample } from "@/data/stepSamples";
 
 interface SyllabusSectionProps {
   syllabus: SyllabusModule[];
   totalHours: number;
+  trackId: TrackId;
+  courseSlug: string;
 }
 
-export function SyllabusSection({ syllabus, totalHours }: SyllabusSectionProps) {
+export function SyllabusSection({
+  syllabus,
+  totalHours,
+  trackId,
+  courseSlug,
+}: SyllabusSectionProps) {
   const [expanded, setExpanded] = useState(syllabus.length <= 12);
   const visible = expanded ? syllabus : syllabus.slice(0, 8);
 
@@ -31,21 +39,33 @@ export function SyllabusSection({ syllabus, totalHours }: SyllabusSectionProps) 
         </div>
 
         <div className="syllabus-grid">
-          {visible.map((mod, idx) => (
-            <article key={`${mod.step}-${idx}`} className="week-card">
-              <div className="week-head">
-                <span className="week-badge">{mod.step}</span>
-                <span className="tag-cyan">{mod.tag}</span>
-              </div>
-              <h3>{mod.title}</h3>
-              <p className="week-goal">{mod.goal}</p>
-              <ul className="week-topics">
-                {mod.topics.map((topic, tIdx) => (
-                  <li key={`${tIdx}-${topic.slice(0, 12)}`}>{topic}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
+          {visible.map((mod, idx) => {
+            const sample = getStepSample(trackId, courseSlug, idx);
+            return (
+              <article key={`${mod.step}-${idx}`} className="week-card">
+                <div className="week-sample">
+                  <img
+                    src={sample.image}
+                    alt={`${mod.step} ${mod.title} 실습 샘플`}
+                    className="week-sample-img"
+                    loading="lazy"
+                  />
+                  <span className="week-sample-caption">{sample.label}</span>
+                </div>
+                <div className="week-head">
+                  <span className="week-badge">{mod.step}</span>
+                  <span className="tag-cyan">{mod.tag}</span>
+                </div>
+                <h3>{mod.title}</h3>
+                <p className="week-goal">{mod.goal}</p>
+                <ul className="week-topics">
+                  {mod.topics.map((topic, tIdx) => (
+                    <li key={`${tIdx}-${topic.slice(0, 12)}`}>{topic}</li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
 
         {syllabus.length > 12 && (
